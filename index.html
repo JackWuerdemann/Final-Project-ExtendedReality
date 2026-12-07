@@ -46,8 +46,8 @@
         <img id="img-museum"   src="assets/ui/museum.png">
 
         <!-- Audio -->
-        <audio id="snd-hall-src"     src="assets/audio/museum-hall.mp3" preload="auto"></audio>
-        <audio id="snd-temple-src"   src="assets/audio/temple.mp3"      preload="auto"></audio>
+        <!-- (The two long music tracks are NOT listed here: they load in the background
+             via url(...) below, so the scene doesn't wait for 11 MB of audio before starting.) -->
         <audio id="snd-wind-src"     src="assets/audio/desert-wind.wav" preload="auto"></audio>
         <audio id="snd-nile-src"     src="assets/audio/nile-water.wav"  preload="auto"></audio>
         <audio id="snd-click-src"    src="assets/audio/click.mp3"       preload="auto"></audio>
@@ -99,7 +99,7 @@
     <a-entity id="snd-success"  sound="src: #snd-success-src;  positional: false; volume: 0.8"></a-entity>
 
     <!-- AMBIENT: museum hall echo (non-positional background loop) -->
-    <a-entity class="ambient-loop" sound="src: #snd-hall-src; positional: false; loop: true; volume: 0.3"></a-entity>
+    <a-entity class="ambient-loop" sound="src: url(assets/audio/museum-hall.mp3); positional: false; loop: true; volume: 0.3"></a-entity>
 
     <!-- 360 degree photo of a museum hall (converted from the HDR .exr) -->
     <a-sky src="#tex-sky" rotation="0 -90 0"></a-sky>
@@ -129,7 +129,7 @@
 
     <!-- #1 temple music comes from the pyramid in the centre -->
     <a-entity class="ambient-loop" position="0 1.5 0"
-              sound="src: #snd-temple-src; positional: true; loop: true; volume: 1.2; refDistance: 2; rolloffFactor: 1.5"></a-entity>
+              sound="src: url(assets/audio/temple.mp3); positional: true; loop: true; volume: 1.2; refDistance: 2; rolloffFactor: 1.5"></a-entity>
     <!-- #2 desert wind beside the sphinx -->
     <a-entity class="ambient-loop" position="8.5 1.5 2"
               sound="src: #snd-wind-src; positional: true; loop: true; volume: 0.8; refDistance: 1.5; rolloffFactor: 2"></a-entity>

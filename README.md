@@ -8,7 +8,7 @@ Visitors explore a gallery of five ancient Egyptian artifacts: the Pyramid of Me
 
 **On a computer:** open the folder in VS Code, right-click `index.html`, and choose **Open with Live Server**. Alternatively, run `npx http-server` in the folder and open http://localhost:8080.
 
-**On the Quest 3:** open the GitHub Pages link (`https://<user>.github.io/<repo>/`) in the Quest Browser, then press the **VR** button in the bottom-right corner.
+**On the Quest 3:** open the GitHub Pages link (`https://jackwuerdemann.github.io/Final-Project-ExtendedReality/.`) in the Quest Browser, then press the **VR** button in the bottom-right corner.
 
 ## Controls
 
