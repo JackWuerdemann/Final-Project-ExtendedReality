@@ -1,15 +1,8 @@
 /**
  * a11y  (ACCESSIBILITY)
- * Put this on any UI text or panel background. It listens for the
- * "settings-changed" event from museum-manager and applies:
- *   - High contrast mode: pure black panels, bright yellow text
- *   - Large text mode:    the whole panel (background, text and buttons)
- *                         is scaled up 25%, so text never spills off the edge
- *
- * type: 'text'  -> entity has a text component (colour only)
- * type: 'panel' -> entity is a plane used as a panel background; its PARENT
- *                  group is the thing that gets scaled for large text
+ * Put this on any UI text or panel background. It listens for the "settings-changed" event from museum-manager and applies: High contrast mode or large text
  */
+
 AFRAME.registerComponent('a11y', {
     schema: {
         type: { type: 'string', default: 'text' }

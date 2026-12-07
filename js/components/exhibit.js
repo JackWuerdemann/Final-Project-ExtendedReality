@@ -4,12 +4,12 @@
  * Expects a child with class "model" (a glTF model or a group of shapes).
  *
  * Interactions:
- *   - Hover the model  -> a glowing ring appears on the plinth (visual feedback)
- *   - Click the model  -> info panel opens beside it, a chime plays from the
- *                         artifact's position (positional audio), and the
- *                         model slowly turns so you can see all sides
- *   - Click again      -> closes the panel and stops turning
- *   - First click      -> counts toward "Exhibits found" (emits exhibit-discovered)
+ * Hover the model  -> a glowing ring appears on the plinth (visual feedback)
+ * Click the model  -> info panel opens beside it, a chime plays from the
+ *                     artifact's position (positional audio), and the
+ *                     model slowly turns so you can see all sides
+ *   - Click again-> closes the panel and stops turning
+ *   - First click-> counts toward "Exhibits found" (emits exhibit-discovered)
  */
 AFRAME.registerComponent('exhibit', {
     schema: {
