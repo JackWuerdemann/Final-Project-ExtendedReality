@@ -1,13 +1,13 @@
 /**
  * exhibit
  * Turns an entity into an interactive museum exhibit.
- * Expects a child with class "model" (the animal - shapes now, glTF later).
+ * Expects a child with class "model" (a glTF model or a group of shapes).
  *
  * Interactions:
- *   - Hover the model  -> a glowing ring appears under it (visual feedback)
- *   - Click the model  -> info panel opens beside it, the animal's sound
- *                         plays from its position (positional audio), and
- *                         the model slowly turns so you can see all sides
+ *   - Hover the model  -> a glowing ring appears on the plinth (visual feedback)
+ *   - Click the model  -> info panel opens beside it, a chime plays from the
+ *                         artifact's position (positional audio), and the
+ *                         model slowly turns so you can see all sides
  *   - Click again      -> closes the panel and stops turning
  *   - First click      -> counts toward "Exhibits found" (emits exhibit-discovered)
  */
@@ -15,7 +15,10 @@ AFRAME.registerComponent('exhibit', {
     schema: {
         title: { type: 'string', default: 'Exhibit' },
         info:  { type: 'string', default: '' },
-        sound: { type: 'string', default: '' } // id of an <audio> asset, e.g. #snd-lion
+        sound: { type: 'string', default: '' }, // id of an <audio> asset, e.g. #snd-chime
+        panelDistance: { type: 'number', default: 1.5 },  // how far to the side the info panel opens
+        ringRadius:    { type: 'number', default: 1.0 },  // size of the hover ring
+        ringHeight:    { type: 'number', default: 0.52 }  // height of the plinth top
     },
 
     init: function () {
@@ -51,10 +54,10 @@ AFRAME.registerComponent('exhibit', {
     /** Yellow ring on the pedestal top, shown while pointing at the exhibit. */
     buildHoverRing: function () {
         this.ring = document.createElement('a-ring');
-        this.ring.setAttribute('radius-inner', 0.95);
-        this.ring.setAttribute('radius-outer', 1.1);
+        this.ring.setAttribute('radius-inner', this.data.ringRadius * 0.92);
+        this.ring.setAttribute('radius-outer', this.data.ringRadius * 1.05);
         this.ring.setAttribute('rotation', '-90 0 0');
-        this.ring.setAttribute('position', '0 0.52 0');
+        this.ring.setAttribute('position', '0 ' + (this.data.ringHeight + 0.01) + ' 0');
         this.ring.setAttribute('material', 'color: #ffd166; shader: flat');
         this.ring.setAttribute('visible', false);
         this.el.appendChild(this.ring);
@@ -65,7 +68,7 @@ AFRAME.registerComponent('exhibit', {
         var p = document.createElement('a-entity');
         p.innerHTML =
             '<a-plane class="panel blocker" a11y="type: panel" width="1.5" height="1.05" ' +
-            '  material="color: #1e2a38; opacity: 0.92; transparent: true"></a-plane>' +
+            '  material="color: #2b1a0e; opacity: 0.92; transparent: true"></a-plane>' +
             '<a-entity class="title" a11y="type: text" position="0 0.38 0.01" ' +
             '  text="align: center; width: 2.6; color: #ffd166"></a-entity>' +
             '<a-entity class="body" a11y="type: text" position="0 0.0 0.01" ' +
@@ -96,7 +99,7 @@ AFRAME.registerComponent('exhibit', {
         this.placePanel();
         Museum.setShown(this.panel, true);
 
-        // Positional animal sound
+        // Positional sound from the artifact itself
         if (this.el.components.sound) {
             this.el.components.sound.stopSound();
             this.el.components.sound.playSound();
@@ -111,7 +114,6 @@ AFRAME.registerComponent('exhibit', {
         // Progress tracking (only the first time)
         if (!this.discovered) {
             this.discovered = true;
-            Museum.play('snd-chime');
             this.el.sceneEl.emit('exhibit-discovered', { title: this.data.title });
         }
     },
@@ -139,7 +141,7 @@ AFRAME.registerComponent('exhibit', {
         var right = new THREE.Vector3(toCam.z, 0, -toCam.x); // player's right-hand side
 
         var world = exPos.clone()
-            .add(right.multiplyScalar(1.5))
+            .add(right.multiplyScalar(this.data.panelDistance))
             .add(toCam.multiplyScalar(0.6));
         world.y = 1.5;
 

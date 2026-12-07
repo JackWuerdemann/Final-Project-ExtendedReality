@@ -35,7 +35,7 @@ AFRAME.registerComponent('museum-manager', {
         var self = this;
         Museum.whenLoaded(this.el, function () {
             self.state.total = document.querySelectorAll('[exhibit]').length;
-            self.setText('hud-text', 'Exhibits found 0 / ' + self.state.total);
+            self.setText('hud-text', 'Artifacts found 0 / ' + self.state.total);
 
             // X or Y on the left controller toggles the menu
             var left = document.getElementById('leftHand');
@@ -123,10 +123,10 @@ AFRAME.registerComponent('museum-manager', {
         s.found.push(evt.detail.title);
 
         if (s.found.length === s.total) {
-            this.setText('hud-text', 'All ' + s.total + ' exhibits found - well done!');
+            this.setText('hud-text', 'All ' + s.total + ' artifacts found - the pharaohs would be proud!');
             Museum.play('snd-success');
         } else {
-            this.setText('hud-text', 'Exhibits found ' + s.found.length + ' / ' + s.total);
+            this.setText('hud-text', 'Artifacts found ' + s.found.length + ' / ' + s.total);
         }
     },
 
