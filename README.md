@@ -24,21 +24,8 @@ Visitors explore a gallery of five ancient Egyptian artifacts: the Pyramid of Me
 
 ```
 index.html                    the scene: gallery, exhibits, UI panels, player rig
-js/lib/aframe.min.js          A-Frame 1.6 (local copy, works offline)
-js/utils.js                   shared helpers (show/hide panels, play sounds)
-js/components/
-  museum-manager.js           game state, menus, settings, progress tracking
-  exhibit.js                  clickable artifact: info panel, positional sound, spin, discovery
-  ui-button.js                reusable VR button (text, icon or image) with hover + click feedback
-  teleport-floor.js           teleport with target ring + fade to black
-  snap-turn.js                comfortable 45 degree snap turning
-  a11y.js                     high contrast + large text for panels and text
-assets/models/                optimized .glb models
-assets/textures/              skybox + floor textures
-assets/audio/                 ambient, positional and UI sounds
-assets/ui/                    button icons
-tools/make-placeholder-audio.js   generates the synthesized wind, water, chime, teleport and success sounds
-_originals/                   full-size source assets (NOT uploaded – see .gitignore)
+assets folder                 holds the sounds, the models, the texures and the Ui
+js folder                     holds all js like the game states, menus, settings, progress tracking and all the muesume exhibts as well making them turn and etc. 
 ```
 
 ## Requirement checklist
@@ -91,14 +78,3 @@ The raw assets were about 230 MB, and one statue alone had 500,000 triangles. Th
   - Fixed foveated rendering is on (`foveationLevel: 1`).
   - Hidden panels are removed from laser raycasting.
 
-## Credits
-
-- A-Frame (MIT License): https://aframe.io
-- **Skybox:** "Museum of Ethnography" HDRI. *TODO: add the source, e.g. Poly Haven (CC0).*
-- **Floor:** Excelsior Flooring, "Excelsior Planks Gold Coast" texture. Used under the Terms and Conditions included in `_originals/`.
-- **Pyramid of Menkaure:** Sketchfab. *TODO: add the author, link and licence.*
-- **Sounds:** "Museum hall big echo group" and "Shadow King Temple" by freesound_community (Pixabay). *TODO: add links.*
-- **Button icons:** *TODO: add the source, e.g. Flaticon / Freepik.*
-- *TODO: add the author, link and licence for Isis, Ramses II (Scaniverse scan), Anubis and the Sphinx.*
-- The wind, water, chime, teleport and success sounds were synthesized by `tools/make-placeholder-audio.js`.
-- *TODO: acknowledge generative AI use, as the course requires.*
