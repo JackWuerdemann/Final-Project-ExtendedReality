@@ -18,12 +18,10 @@ AFRAME.registerComponent('a11y', {
     LARGE_SCALE: 1.25,
 
     init: function () {
-        this.base = null; // original look, captured on first apply
+        this.base = null; 
         this.onSettings = this.onSettings.bind(this);
         this.el.sceneEl.addEventListener('settings-changed', this.onSettings);
 
-        // Apply current settings once the entity's other components exist
-        // (matters for panels created after a setting was already changed).
         var self = this;
         Museum.whenLoaded(this.el, function () {
             self.onSettings({ detail: Museum.settings() });
@@ -34,7 +32,7 @@ AFRAME.registerComponent('a11y', {
         this.el.sceneEl.removeEventListener('settings-changed', this.onSettings);
     },
 
-    /** Remember the designer's original colours/sizes so we can restore them. */
+
     captureBase: function () {
         if (this.data.type === 'text') {
             this.base = { color: this.el.getAttribute('text').color };

@@ -15,7 +15,7 @@
  */
 AFRAME.registerComponent('ui-button', {
     schema: {
-        label:  { type: 'string', default: 'Button' },
+        label:  { type: 'string', default: '' },  // leave out for picture-only buttons
         action: { type: 'string', default: '' },
         width:  { type: 'number', default: 0.7 },
         height: { type: 'number', default: 0.14 },

@@ -8,7 +8,7 @@
     <!-- A-Frame core (local copy so the demo works without internet) -->
     <script src="js/lib/aframe.min.js"></script>
 
-    <!-- Our own code: shared helpers first, then components (order matters) -->
+    <!-- calling upon the assets -->
     <script src="js/utils.js"></script>
     <script src="js/components/a11y.js"></script>
     <script src="js/components/ui-button.js"></script>
@@ -18,10 +18,7 @@
     <script src="js/components/museum-manager.js"></script>
 </head>
 <body>
-<!--
-    museum-manager : game state, menus, settings, progress tracking
-    cursor/raycaster on the scene : lets you click with the MOUSE when testing on a laptop
--->
+<!--museum-manager : game state, menus, settings, progress tracking, cursor/raycaster on the scene : lets you click with the MOUSE when testing on a laptop-->
 <a-scene
     museum-manager
     renderer="antialias: true; colorManagement: true; foveationLevel: 1"
@@ -29,7 +26,6 @@
     cursor="rayOrigin: mouse"
     raycaster="objects: .clickable:not(.off), .floor, .blocker:not(.off); far: 30">
 
-    <!-- ======================= ASSETS ======================= -->
     <!-- All assets are optimized copies. The full-size originals are kept in _originals/ (not uploaded). -->
     <a-assets timeout="30000">
         <!-- 3D models (converted to .glb, simplified to ~60k triangles, textures shrunk to WebP) -->
@@ -60,7 +56,6 @@
         <audio id="snd-success-src"  src="assets/audio/success.wav"     preload="auto"></audio>
     </a-assets>
 
-    <!-- ======================= PLAYER RIG ======================= -->
     <!-- Move the rig (not the camera) when teleporting. snap-turn rotates it in 45 degree steps. -->
     <a-entity id="rig" position="0 0 8" snap-turn="angle: 45">
         <a-entity id="camera" camera look-controls wasd-controls="acceleration: 25" position="0 1.6 0">
@@ -98,7 +93,7 @@
                   raycaster="objects: .clickable:not(.off), .floor, .blocker:not(.off); far: 30; lineColor: #ffd166"></a-entity>
     </a-entity>
 
-    <!-- ======================= UI SOUNDS (non-positional) ======================= -->
+
     <a-entity id="snd-click"    sound="src: #snd-click-src;    positional: false; volume: 0.8; poolSize: 4"></a-entity>
     <a-entity id="snd-teleport" sound="src: #snd-teleport-src; positional: false; volume: 0.5; poolSize: 2"></a-entity>
     <a-entity id="snd-success"  sound="src: #snd-success-src;  positional: false; volume: 0.8"></a-entity>
@@ -106,13 +101,11 @@
     <!-- AMBIENT: museum hall echo (non-positional background loop) -->
     <a-entity class="ambient-loop" sound="src: #snd-hall-src; positional: false; loop: true; volume: 0.3"></a-entity>
 
-    <!-- ======================= LIGHTING & SKYBOX ======================= -->
     <!-- 360 degree photo of a museum hall (converted from the HDR .exr) -->
     <a-sky src="#tex-sky" rotation="0 -90 0"></a-sky>
     <a-entity light="type: ambient; color: #fff3e0; intensity: 0.7"></a-entity>
     <a-entity light="type: directional; color: #ffe2b8; intensity: 0.7" position="-4 10 6"></a-entity>
 
-    <!-- ======================= GALLERY FLOOR & BARRIERS ======================= -->
     <!-- class="floor" = you can teleport onto it -->
     <a-plane id="floor" class="floor" teleport-floor="rig: #rig; fade: #fade; bounds: 9.3"
              rotation="-90 0 0" width="20" height="20"
@@ -134,7 +127,6 @@
     <!-- Gallery sign -->
     <a-entity position="0 4.4 -9.8" text="value: HALL OF THE PHARAOHS; align: center; width: 12; color: #ffd166"></a-entity>
 
-    <!-- ======================= POSITIONAL SOUND SOURCES ======================= -->
     <!-- #1 temple music comes from the pyramid in the centre -->
     <a-entity class="ambient-loop" position="0 1.5 0"
               sound="src: #snd-temple-src; positional: true; loop: true; volume: 1.2; refDistance: 2; rolloffFactor: 1.5"></a-entity>
@@ -152,9 +144,7 @@
     <a-entity class="gallery-light" light="type: spot; intensity: 1.3; angle: 35; penumbra: 0.5; distance: 10" position="7 6 2"   rotation="-90 0 0"></a-entity>
     <a-entity class="gallery-light" light="type: spot; intensity: 1.3; angle: 50; penumbra: 0.5; distance: 12" position="0 7 0"   rotation="-90 0 0"></a-entity>
 
-    <!-- ======================= EXHIBITS ======================= -->
-    <!-- Each exhibit: a plinth + a ".model" (the glTF). Rotate the OUTER entity to turn an exhibit,
-         because the model's own rotation is used by the spin animation. -->
+    <!-- Each exhibit: a plinth + a ".model" (the glTF). Rotate the OUTER entity to turn an exhibit, because the model's own rotation is used by the spin animation. -->
 
     <!-- 1. Pyramid of Menkaure (centrepiece) -->
     <a-entity position="0 0 0"
@@ -196,7 +186,7 @@
         <a-entity class="model clickable" gltf-model="#mdl-sphinx" scale="0.105 0.105 0.105" position="0 0.4 0"></a-entity>
     </a-entity>
 
-    <!-- ======================= WELCOME + INSTRUCTIONS ======================= -->
+    <!--welcome and instructions-->
     <a-entity id="welcome" position="0 1.6 5.6">
         <a-plane class="panel blocker" a11y="type: panel" width="2" height="1.35"
                  material="color: #2b1a0e; opacity: 0.95; transparent: true"></a-plane>
@@ -207,7 +197,7 @@
                   text="value: HALL OF THE PHARAOHS; align: center; width: 3; color: #ffd166"></a-entity>
         <a-entity a11y="type: text" position="0 0.03 0.01"
                   text="value: Step into ancient Egypt. Explore five artifacts, from the pyramids of Giza to the god Anubis, and discover them all!; align: center; width: 1.8; wrapCount: 42; color: #ffffff"></a-entity>
-        <a-entity ui-button="label: ; action: start; image: #img-start; width: 0.62; height: 0.62" position="-0.42 -0.33 0.02"></a-entity>
+        <a-entity ui-button="action: start; image: #img-start; width: 0.62; height: 0.62" position="-0.42 -0.33 0.02"></a-entity>
         <a-entity ui-button="label: How to Play; action: show-instructions; icon: #img-question; width: 0.72; height: 0.16" position="0.42 -0.33 0.02"></a-entity>
     </a-entity>
 

@@ -1,15 +1,7 @@
-/**
- * utils.js
- * Small shared helpers used by several components.
- * Exposed on window.Museum so every component file can use them.
- */
 window.Museum = {
 
     /**
-     * Show or hide a group of entities (e.g. a panel).
-     * Hidden panels also get the class "off" on their clickable parts, so the
-     * laser pointer ignores them (the raycasters only target ".clickable:not(.off)").
-     */
+     * Show or hide a group of entities (e.g. a panel), Hidden panels also get the class "off" on their clickable parts, so the laser pointer ignores them (the raycasters only target ".clickable:not(.off)").*/
     setShown: function (el, show) {
         el.object3D.visible = show;
         el.querySelectorAll('.clickable, .blocker').forEach(function (child) {
@@ -37,9 +29,7 @@ window.Museum = {
     },
 
     /**
-     * Run fn once the entity has fully loaded. ("loaded" events from child
-     * entities bubble up, so we check the event really came from el itself.)
-     */
+     * Run fn once the entity has fully loaded. ("loaded" events from child entities bubble up, so we check the event really came from el itself.)*/
     whenLoaded: function (el, fn) {
         if (el.hasLoaded) { fn(); return; }
         el.addEventListener('loaded', function handler(evt) {
