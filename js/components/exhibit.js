@@ -1,15 +1,15 @@
 /**
  * exhibit
- * Turns an entity into an interactive museum exhibit.
- * Expects a child with class "model" (a glTF model or a group of shapes).
+ * turns an entity into an interactive museum exhibit.
+ * expects a child with class "model" (a glTF model or a group of shapes).
  *
- * Interactions:
- * Hover the model  -> a glowing ring appears on the plinth (visual feedback)
- * Click the model  -> info panel opens beside it, a chime plays from the
+ * interactions:
+ * hover the model  -> a glowing ring appears on the plinth (visual feedback)
+ * click the model  -> info panel opens beside it, a chime plays from the
  *                     artifact's position (positional audio), and the
  *                     model slowly turns so you can see all sides
- *   - Click again-> closes the panel and stops turning
- *   - First click-> counts toward "Exhibits found" (emits exhibit-discovered)
+ *   - click again-> closes the panel and stops turning
+ *   - first click-> counts toward "Exhibits found" (emits exhibit-discovered)
  */
 AFRAME.registerComponent('exhibit', {
     schema: {
@@ -27,14 +27,12 @@ AFRAME.registerComponent('exhibit', {
         this.discovered = false;
         this.model = el.querySelector('.model');
 
-        // The laser only hits entities that own a mesh. Placeholder shapes are
-        // children of .model, so mark each of them clickable too. (A glTF model
-        // puts its mesh on .model itself, which is already clickable.)
+        // the laser only hits entities that own a mesh.
         this.model.querySelectorAll('*').forEach(function (part) {
             part.classList.add('clickable');
         });
 
-        // Positional sound attached to the exhibit itself (interaction-triggered)
+        // positional sound attached to the exhibit itself (interaction-triggered)
         if (this.data.sound) {
             el.setAttribute('sound', {
                 src: this.data.sound, positional: true, volume: 1.5,
@@ -51,7 +49,7 @@ AFRAME.registerComponent('exhibit', {
         this.model.addEventListener('mouseleave', this.setHover.bind(this, false));
     },
 
-    /** Yellow ring on the pedestal top, shown while pointing at the exhibit. */
+    /** yellow ring on the pedestal top, shown while pointing at the exhibit. */
     buildHoverRing: function () {
         this.ring = document.createElement('a-ring');
         this.ring.setAttribute('radius-inner', this.data.ringRadius * 0.92);
@@ -63,7 +61,7 @@ AFRAME.registerComponent('exhibit', {
         this.el.appendChild(this.ring);
     },
 
-    /** Info panel: title + description + close button. Hidden until clicked. */
+    /** info panel: title + description + close button. Hidden until clicked. */
     buildPanel: function () {
         var p = document.createElement('a-entity');
         p.innerHTML =
@@ -99,19 +97,19 @@ AFRAME.registerComponent('exhibit', {
         this.placePanel();
         Museum.setShown(this.panel, true);
 
-        // Positional sound from the artifact itself
+        // positional sound from the artifact itself
         if (this.el.components.sound) {
             this.el.components.sound.stopSound();
             this.el.components.sound.playSound();
         }
 
-        // Slow turntable spin
+        // slow turntable spin
         this.model.setAttribute('animation__spin', {
             property: 'rotation', from: '0 0 0', to: '0 360 0',
             dur: 12000, loop: true, easing: 'linear'
         });
 
-        // Progress tracking (only the first time)
+        // progress tracking (only the first time)
         if (!this.discovered) {
             this.discovered = true;
             this.el.sceneEl.emit('exhibit-discovered', { title: this.data.title });
@@ -125,10 +123,6 @@ AFRAME.registerComponent('exhibit', {
         if (this.el.components.sound) { this.el.components.sound.stopSound(); }
     },
 
-    /**
-     * Put the panel to the right of the exhibit (as seen by the player),
-     * at eye level, turned to face the player.
-     */
     placePanel: function () {
         var camPos = new THREE.Vector3();
         var exPos = new THREE.Vector3();

@@ -1,6 +1,6 @@
 /**
- * snap-turn  (COMFORT)
- * Put on the player rig. Pushing the right thumbstick left/right turns the
+ * snap-turn 
+ * put on the player rig. Pushing the right thumbstick left/right turns the
  * player instantly by a fixed angle instead of smoothly spinning, which is
  * far more comfortable in VR. Q / E do the same on a keyboard.
  */
@@ -41,7 +41,7 @@ AFRAME.registerComponent('snap-turn', {
         if (evt.key === 'e' || evt.key === 'E') { this.turn(-1); }
     },
 
-    /** Rotate the rig around the player's head so they don't shift sideways. */
+    /** rotate the rig around the player's head so they don't shift sideways. */
     turn: function (dir) {
         var rig = this.el.object3D;
         var camObj = this.el.sceneEl.camera.el.object3D;

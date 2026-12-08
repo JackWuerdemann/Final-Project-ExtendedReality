@@ -1,14 +1,27 @@
-# Hall of the Pharaohs – A VR Egyptian Museum
+# Hall of the Pharaohs
 
-COSC1056 Introduction to XR – Final Project. Built with A-Frame 1.6 (WebXR) for the Meta Quest 3.
+### Course Project: Designing a Complete Virtual Reality Experience
+COSC1056 Introduction to Extended Reality (XR) – Team Project
 
-Visitors explore a gallery of five ancient Egyptian artifacts: the Pyramid of Menkaure, the Sphinx, Ramses II, Anubis, and the winged goddess Isis. Clicking an artifact opens an information panel and spins the artifact, and finding all five completes the tour.
+A virtual museum experience where visitors explore a gallery of ancient Egypt and discover five ancient artifacts: the Pyramid of Menkaure, the Sphinx, Ramses II, Anubis and the winged goddess Isis. Clicking an artifact opens an info panel and spins the artifact 360°. Visiting all five completes the tour.
 
-## Running it
+## Roles
 
-**On a computer:** open the folder in VS Code, right-click `index.html`, and choose **Open with Live Server**. Alternatively, run `npx http-server` in the folder and open http://localhost:8080.
+| Name | What they did in the project|
+|---|---|---|
+|Jack Wuerdemann | Made the experiences, coded it, and did the presentation by myself|
+|Faizan Sharif | Found the assets and sounds|
+|Jasbir Singh | Made the slide show presentation|
+|Sanjana Sharma| Made the report|
 
-**On the Quest 3:** open the GitHub Pages link (https://jackwuerdemann.github.io/Final-Project-ExtendedReality/.) in the Quest Browser, then press the **VR** button in the bottom-right corner.
+## How to run it
+
+I don't have a Meta Quest 3, but you can still run it on one.
+
+**On a Meta Quest 3:** open this link in the Quest Browser and click the VR button:
+https://jackwuerdemann.github.io/Final-Project-ExtendedReality/
+
+**On a computer (in a web browser):** download the project, open it in VS Code, install the Live Server extension, then right-click `index.html` and choose **Open with Live Server**.
 
 ## Controls
 
@@ -23,12 +36,13 @@ Visitors explore a gallery of five ancient Egyptian artifacts: the Pyramid of Me
 ## File structure
 
 ```
-index.html                    the scene: gallery, exhibits, UI panels, player rig
-assets folder                 holds the sounds, the models, the texures and the Ui
-js folder                     holds all js like the game states, menus, settings, progress tracking and all the muesume exhibts as well making them turn and etc. 
+index.html      the scene: gallery, exhibits, UI panels and player rig
+assets/         holds the sounds, models, textures and UI images
+js/             holds all the JavaScript: game state, menus, settings, progress tracking,
+                and the museum exhibits (info panels, spinning the models, etc.)
 ```
 
-## Requirement checklist
+## Requirements for this assignment
 
 - **Environment:**
   - 360° museum skybox.
@@ -61,21 +75,4 @@ js folder                     holds all js like the game states, menus, settings
   - Comfortable locomotion (teleport, fade and snap turn).
   - Sound on/off.
 
-## Performance optimization
-
-The raw assets were about 230 MB, and one statue alone had 500,000 triangles. That is far too heavy for a standalone headset, so the assets were reduced to about 22 MB:
-
-- **Models:**
-  - Converted from OBJ to binary glTF (`.glb`) with `obj2gltf`.
-  - Simplified to about 60k triangles each with `gltf-transform` and meshoptimizer.
-  - Vertex data quantized.
-  - Textures resized to 2048 px and converted to WebP.
-- **Textures:**
-  - The floor went from 4K PNGs (about 40 MB) to 1K JPGs (about 150 KB).
-  - The skybox went from a 24 MB HDR `.exr` to a tone-mapped 4K JPG (1.7 MB).
-- **Rendering:**
-  - No real-time shadows.
-  - Fixed foveated rendering is on (`foveationLevel: 1`).
-  - Hidden panels are removed from laser raycasting.
-
-
+## Links for the assets

@@ -1,6 +1,8 @@
 /**
- * a11y  (ACCESSIBILITY)
- * Put this on any UI text or panel background. It listens for the "settings-changed" event from museum-manager and applies: High contrast mode or large text
+ * a11y (accessabiity)
+ * put this on any UI text or panel background. 
+ * It listens for the "settings-changed" event from museum-manager and applies: 
+ * High contrast mode or large text
  */
 
 AFRAME.registerComponent('a11y', {

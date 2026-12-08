@@ -1,9 +1,9 @@
 /**
- * teleport-floor  (NAVIGATION + COMFORT)
- * Put on the floor. Point a controller at the floor -> a target ring shows
+ * teleport-floor 
+ * put on the floor. Point a controller at the floor -> a target ring shows
  * where you will land. Pull the trigger (or click with the mouse) -> the
  * screen fades to black, you are moved, and it fades back in.
- * Teleporting with a fade avoids the motion sickness of smooth movement.
+ * teleporting with a fade avoids the motion sickness of smooth movement.
  */
 AFRAME.registerComponent('teleport-floor', {
     schema: {
@@ -38,7 +38,7 @@ AFRAME.registerComponent('teleport-floor', {
         });
     },
 
-    /** Each frame: show the reticle where a controller ray first hits the floor. */
+    /** each frame: show the reticle where a controller ray first hits the floor. */
     tick: function () {
         var shown = false;
         for (var i = 0; i < this.hands.length; i++) {
@@ -68,7 +68,7 @@ AFRAME.registerComponent('teleport-floor', {
 
         Museum.play('snd-teleport');
         this.fadeTo(1, function () {
-            // Move the rig so the CAMERA (your head) lands on the point,
+            // move the rig so the CAMERA (your head) lands on the point,
             // even if you have walked away from the rig centre in room-scale.
             var cam = new THREE.Vector3();
             self.el.sceneEl.camera.el.object3D.getWorldPosition(cam);
@@ -77,8 +77,7 @@ AFRAME.registerComponent('teleport-floor', {
             self.fadeTo(0, function () { self.busy = false; });
         });
     },
-
-    /** Animate the black sphere around the camera to a given opacity. */
+    
     fadeTo: function (opacity, done) {
         var fade = this.data.fade;
         var ms = this.data.fadeMs;

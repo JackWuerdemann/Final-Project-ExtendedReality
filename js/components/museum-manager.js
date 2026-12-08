@@ -1,11 +1,10 @@
 /**
  * museum-manager
- * Lives on <a-scene>. The "brain" of the experience:
- *   - Welcome / instructions screens and starting the tour
- *   - Settings menu (high contrast, large text, lights, sound)
- *   - Tracks which exhibits have been discovered and celebrates completion
+ * lives on <a-scene>. The "brain" of the experience:
+ *   - welcome / instructions screens and starting the tour
+ *   - tracks which exhibits have been discovered and celebrates completion
  *
- * Other components talk to it with events:
+ * other components talk to it with events:
  *   ui-action          { action }  from ui-button
  *   exhibit-discovered { title }   from exhibit
  * and it broadcasts:
@@ -55,7 +54,7 @@ AFRAME.registerComponent('museum-manager', {
         if (evt.key === 'm' || evt.key === 'M') { this.toggleMenu(); }
     },
 
-    /** Route button presses to the right behaviour. */
+    /** route button presses to the right behaviour. */
     onAction: function (evt) {
         var s = this.state;
         switch (evt.detail.action) {
@@ -101,7 +100,7 @@ AFRAME.registerComponent('museum-manager', {
         Museum.setShown(document.getElementById('instructions'), false);
         document.getElementById('hud').setAttribute('visible', true);
 
-        // Browsers only allow audio after a user action - this click is it.
+        // browsers only allow audio after a user action this click is it.
         document.querySelectorAll('.ambient-loop').forEach(function (el) {
             el.components.sound.playSound();
         });
@@ -130,7 +129,7 @@ AFRAME.registerComponent('museum-manager', {
         }
     },
 
-    /* ---------- small helpers ---------- */
+    // small helpers
 
     broadcast: function () {
         this.el.emit('settings-changed', this.state);
