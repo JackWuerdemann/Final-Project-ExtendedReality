@@ -7,12 +7,12 @@ A virtual museum experience where visitors explore a gallery of ancient Egypt an
 
 ## Roles
 
-| Name | What they did in the project|
-|---|---|---|
-|Jack Wuerdemann | Made the experiences, coded it, and did the presentation by myself|
-|Faizan Sharif | Found the assets and sounds|
-|Jasbir Singh | Made the slide show presentation|
-|Sanjana Sharma| Made the report|
+| Name | What they did in the project |
+|---|---|
+| Jack Wuerdemann | Made the VR experience, coded it, and did the presentation by myself |
+| Faizan Sharif | Found the assets and sounds |
+| Jasbir Singh | Made the slideshow presentation |
+| Sanjana Sharma | Made the report |
 
 ## How to run it
 
